@@ -2,9 +2,9 @@
 
 ![.NET](https://img.shields.io/badge/.NET-11-512BD4)
 ![ASP.NET Core](https://img.shields.io/badge/ASP.NET%20Core-11-512BD4)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-336791)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-18-336791)
 ![EF Core](https://img.shields.io/badge/EF%20Core-11-512BD4)
-![Tests](https://img.shields.io/badge/tests-40%20unit%20%2B%2078%20integration-2ea44f)
+![Tests](https://img.shields.io/badge/tests-64%20unit%20%2B%20241%20integration-2ea44f)
 ![CI](https://github.com/MFarooqTahir/multitenant-aspnet-api/actions/workflows/ci.yml/badge.svg)
 ![Licence](https://img.shields.io/badge/licence-MIT-blue)
 
@@ -548,6 +548,8 @@ loopback Development connection string only when no value is configured.
 
 ## Testing
 
+Run the tests with one command: `dotnet test multitenant-aspnet-api.slnx` (Docker required).
+
 **305 tests: 64 unit + 241 integration.** No mocks of the data layer and no in-memory database —
 integration tests run against a real PostgreSQL 18 container (Testcontainers).
 
@@ -721,10 +723,10 @@ versioning; the incompatible `Asp.Versioning.OpenApi` bridge has been removed.
 | `Npgsql.EntityFrameworkCore.PostgreSQL` | `11.0.0` | Supports PostgreSQL 18 |
 | `Microsoft.AspNetCore.OpenApi` | `11.0.0` | Built-in OpenAPI 3.2 generator |
 | `Asp.Versioning.Mvc` / `.ApiExplorer` | `10.2.1` / `10.2.1` | Stable URL-segment versioning and route substitution |
-| `Scalar.AspNetCore` | `3.2.0` | Stable .NET 10+ API reference UI |
+| `Scalar.AspNetCore` | `3.4.2` | Stable .NET 10+ API reference UI |
 | `MailKit` | `5.0.0` | Stable request-based SMTP API |
 
-Other dependencies stay on their current stable majors (`Serilog.AspNetCore` 11.0.0,
+Other dependencies stay on their current stable majors (`Serilog.AspNetCore` 11.0.1,
 `Testcontainers` 4.17.0). The data-stack move is recorded in
 [ADR 0014](docs/adr/0014-dotnet-11-data-stack.md); the OpenAPI 3.2 and PostgreSQL 18 move is
 recorded in [ADR 0017](docs/adr/0017-openapi-3-and-postgresql-18.md).
