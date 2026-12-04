@@ -1,4 +1,4 @@
-# 0012 — Stay on .NET 10 LTS until the providers ship .NET 11 support
+# 0012: Stay on .NET 10 LTS until the providers ship .NET 11 support
 
 - **Status:** Superseded by [0013](0013-dotnet-11-with-ef-core-10.md)
 - **Date:** 2026-11-18
@@ -44,9 +44,9 @@ upgrade is mechanical once the gate clears:
 
 ## Alternatives considered
 
-- **Release-candidate data stack** — rejected: a DB provider RC and EF Core RC together is a
+- **Release-candidate data stack.** Rejected: a DB provider RC and EF Core RC together is a
   poor signal, and the upstream package graph does not even resolve with stable Identity.
-- **Mixed package majors on `net11.0`** — rejected: ASP.NET Core 10 packages on the 11 shared
+- **Mixed package majors on `net11.0`.** Rejected: ASP.NET Core 10 packages on the 11 shared
   framework is unsupported and hides the real upgrade work.
-- **Drop API versioning to avoid Asp.Versioning** — rejected: URL-segment versioning is a plan
+- **Drop API versioning to avoid Asp.Versioning.** Rejected: URL-segment versioning is a plan
   requirement, not a workaround target.

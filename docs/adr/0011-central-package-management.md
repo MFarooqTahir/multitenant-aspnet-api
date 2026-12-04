@@ -1,4 +1,4 @@
-# 0011 — Central Package Management for NuGet versions
+# 0011: Central Package Management for NuGet versions
 
 - **Status:** Accepted
 - **Date:** 2026-11-18
@@ -38,6 +38,6 @@ Use NuGet Central Package Management (CPM):
 
 ## Alternatives considered
 
-- **Leave versions on `PackageReference`** — rejected: drift and noisy diffs.
-- **`Directory.Build.props` version properties** (`$(EfCoreVersion)`) — workable, but it
-  re-implements what the SDK now supports natively and loses the NU1010 guard.
+- **Leave versions on `PackageReference`.** Rejected: drift and noisy diffs.
+- **`Directory.Build.props` version properties** (`$(EfCoreVersion)`) are workable, but they
+  re-implement what the SDK now supports natively and lose the NU1010 guard.

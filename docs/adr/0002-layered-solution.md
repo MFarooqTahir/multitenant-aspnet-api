@@ -1,4 +1,4 @@
-# 0002 — Layered solution with a thin API
+# 0002: Layered solution with a thin API
 
 - **Status:** Accepted
 - **Date:** 2026-10-24

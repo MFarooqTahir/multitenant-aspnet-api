@@ -1,4 +1,4 @@
-# 0005 — Email confirmation and two-factor are implemented but opt-in
+# 0005: Email confirmation and two-factor are implemented but opt-in
 
 - **Status:** Accepted
 - **Date:** 2026-10-24
@@ -21,7 +21,7 @@ Implement both flows end-to-end and gate them behind configuration:
 `Identity:RequireConfirmedEmail` is enforced by `AuthService`, not by Identity's own
 `SignIn.RequireConfirmedEmail`/`RequireConfirmedAccount` gates, which stay off. `SignInManager`
 evaluates those gates *before* the password, which made an unconfirmed address answer `403`
-and an unknown one `401` — an enumeration oracle for anonymous callers. The explicit check
+and an unknown one `401`, which tells an anonymous caller which addresses exist. The explicit check
 runs after the password succeeds, and `RefreshAsync` applies it as well so sessions minted
 while confirmation was optional cannot outlive the flag being switched on. The authenticator
 token provider still comes from Identity's options.

@@ -1,4 +1,4 @@
-# 0006 — Per-tenant rate limiting with the built-in limiter
+# 0006: Per-tenant rate limiting with the built-in limiter
 
 - **Status:** Accepted
 - **Date:** 2026-10-24
@@ -15,10 +15,10 @@ otherwise need.
 Use ASP.NET Core's built-in `RateLimiter` middleware with a global limiter and one
 stricter named policy:
 
-- **Global limiter** — 120 requests/minute partitioned by the `tenant_id` claim, falling
+- **Global limiter.** 120 requests/minute partitioned by the `tenant_id` claim, falling
   back to the client IP for anonymous requests. Because the partition key is the tenant, one
   tenant exhausting its budget cannot affect another.
-- **`auth` policy** — 10 requests/minute partitioned by client IP, applied to the endpoints
+- **`auth` policy.** 10 requests/minute partitioned by client IP, applied to the endpoints
   that accept credentials or can trigger an email: login, two-factor verification,
   resend-confirmation and tenant onboarding. It runs alongside the global limiter, giving
   those endpoints the stricter of the two.

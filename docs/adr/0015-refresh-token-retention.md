@@ -1,4 +1,4 @@
-# 0015 — Bounded refresh-token retention with a hosted cleanup job
+# 0015: Bounded refresh-token retention with a hosted cleanup job
 
 - **Status:** Accepted
 - **Date:** 2026-11-25
@@ -38,8 +38,8 @@ Add an in-process retention job:
 
 ## Alternatives considered
 
-- **Keep every row forever** — rejected: unbounded growth and no operational benefit.
-- **Delete immediately on expiry/revocation** — rejected: removes the audit window and makes
+- **Keep every row forever.** Rejected: unbounded growth and no operational benefit.
+- **Delete immediately on expiry/revocation.** Rejected: removes the audit window and makes
   failure investigation harder.
-- **External scheduler/worker** — sound at scale, but unnecessary infrastructure for a
+- **External scheduler/worker.** Sound at scale, but unnecessary infrastructure for a
   single-service portfolio deployment.

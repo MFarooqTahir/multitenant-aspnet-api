@@ -1,4 +1,4 @@
-# 0014 — Complete the .NET 11 data-stack migration
+# 0014: Complete the .NET 11 data-stack migration
 
 - **Status:** Accepted
 - **Date:** 2026-11-25
@@ -40,9 +40,9 @@ is an independent integrity improvement, not a requirement of the provider upgra
 
 ## Alternatives considered
 
-- **Stay on EF Core 10** — rejected: the stable provider is available and the mixed transitive
+- **Stay on EF Core 10.** Rejected: the stable provider is available and the mixed transitive
   Microsoft.* graph is no longer necessary.
-- **Use Npgsql 11.0.0-rc.3** — rejected: stable 11.0.0 now exists and the repo is stable-only.
-- **Move OpenAPI to 11 at the same time** — was blocked by Asp.Versioning.OpenApi's
+- **Use Npgsql 11.0.0-rc.3.** Rejected: stable 11.0.0 now exists and the repo is stable-only.
+- **Move OpenAPI to 11 at the same time.** Was blocked by Asp.Versioning.OpenApi's
   `Microsoft.OpenApi < 3.0.0` constraint; ADR 0017 later removed that bridge and adopted the
   built-in generator.

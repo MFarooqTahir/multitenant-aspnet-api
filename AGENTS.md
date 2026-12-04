@@ -16,7 +16,7 @@ ADRs 0003 (isolation), 0004 (tokens), and 0013–0017 (toolchain, retention, con
    unique ids/token hashes, `IgnoreQueryFilters()` with an explicit tenant predicate, or the
    unfiltered `RefreshTokens` table with tenant-scoped set-based writes. Retention is globally
    scoped by design. `ITenantContext` exists only because query filters and the write guard cannot
-   be handed a tenant by each caller — data access itself always goes through `AppDbContext`.
+   be handed a tenant by each caller. Data access itself always goes through `AppDbContext`.
    There is deliberately no tenant repository.
 2. **Never capture `ITenantContext` in an EF query filter.** The filters use
    `AppDbContext.CurrentTenantId` because EF caches the model per context type. A closure
@@ -35,7 +35,7 @@ ADRs 0003 (isolation), 0004 (tokens), and 0013–0017 (toolchain, retention, con
 7. **Create users in one place.** Both `POST /auth/register` and `POST /users` call
    `IUserProvisioningService`; add email sending at the call site (onboarding sends only after
    its transaction commits). `POST /auth/register` is Owner/Admin only and validates the slug
-   against the caller's own tenant — never make it anonymous again: a slug is not a credential,
+   against the caller's own tenant. Never make it anonymous again: a slug is not a credential,
    and open joining exposes the tenant's data.
 8. **The last Owner is protected by a lock, not just a count.** `UserService` opens a
    transaction and takes `SELECT ... FOR UPDATE` on the tenant row before counting Owners, so

@@ -1,4 +1,4 @@
-# 0017 — OpenAPI 3.2 and PostgreSQL 18 migration
+# 0017: OpenAPI 3.2 and PostgreSQL 18 migration
 
 - **Status:** Accepted
 - **Date:** 2026-11-25

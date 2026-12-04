@@ -1,4 +1,4 @@
-# 0013 — Target .NET 11 with the stable EF Core 10 data stack
+# 0013: Target .NET 11 with the stable EF Core 10 data stack
 
 - **Status:** Superseded by [0014](0014-dotnet-11-data-stack.md) and [0017](0017-openapi-3-and-postgresql-18.md)
 - **Date:** 2026-11-18
@@ -62,9 +62,9 @@ No package with a prerelease suffix is used.
 
 ## Alternatives considered
 
-- **All-11 stack with Npgsql `11.0.0-rc.3`** — rejected: violates the stable-only rule and the
+- **All-11 stack with Npgsql `11.0.0-rc.3`.** Rejected: violates the stable-only rule and the
   RC pins EF Core to the RC.
-- **Stay on `net10.0`** — superseded: the user/plan target is .NET 11 now that it is GA.
-- **Drop API versioning to take ASP.NET Core OpenAPI 11** — rejected: versioned routes and
+- **Stay on `net10.0`.** Superseded: the user/plan target is .NET 11 now that it is GA.
+- **Drop API versioning to take ASP.NET Core OpenAPI 11.** Rejected: versioned routes and
   per-version documents are a plan requirement; the 10.0 OpenAPI package is stable and works on
   `net11.0`.

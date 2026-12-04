@@ -1,4 +1,4 @@
-# 0010 — Tenant lifecycle stays tenant-scoped
+# 0010: Tenant lifecycle stays tenant-scoped
 
 - **Status:** Accepted
 - **Date:** 2026-10-25
@@ -12,7 +12,7 @@ or deactivate one.
 Two of those are tempting to add and wrong for this design:
 
 - **A cross-tenant list** (`GET /tenants`) has no caller for whom it is safe. The API has no
-  platform-administrator role, so the only candidate is a tenant Owner — and showing them every
+  platform-administrator role, so the only candidate is a tenant Owner, and showing them every
   other tenant's name and slug would break the rule that the API never confirms that another
   tenant exists.
 - **A self-service deactivation endpoint** would be irreversible. Authentication already rejects

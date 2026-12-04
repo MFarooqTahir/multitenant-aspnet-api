@@ -1,4 +1,4 @@
-# 0016 — Optimistic concurrency for projects and tasks
+# 0016: Optimistic concurrency for projects and tasks
 
 - **Status:** Accepted
 - **Date:** 2026-11-25

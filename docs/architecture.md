@@ -101,14 +101,14 @@ still unconfirmed, so sessions minted before the flag was enabled cannot outlive
 
 Three layers, each independent of the others:
 
-1. **Read** — EF Core global query filters on `AppUser`, `Project` and `WorkItem`. The filter
+1. **Read.** EF Core global query filters on `AppUser`, `Project` and `WorkItem`. The filter
    reads `AppDbContext.CurrentTenantId` (a `DbContext` property, not a captured service), so
    EF's model cache stays valid.
-2. **Tracked writes** — `TenantAuditingInterceptor` stamps `TenantId` on inserts, rejects writes
+2. **Tracked writes.** `TenantAuditingInterceptor` stamps `TenantId` on inserts, rejects writes
    whose tenant differs from the resolved one, and rejects `TenantId` changes after insert.
    Set-based refresh-token revocation carries an explicit `TenantId`; retention is deliberately
    global.
-3. **Referential** — composite foreign keys on `(TenantId, Id)` for projects, task assignees and
+3. **Referential.** Composite foreign keys on `(TenantId, Id)` for projects, task assignees and
    refresh tokens, plus `CK_WorkItems_AssigneeTenant`, which requires both assignee columns to be
    set together (the composite FK is MATCH SIMPLE, so a NULL would otherwise skip the check).
 

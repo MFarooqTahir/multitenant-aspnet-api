@@ -1,4 +1,4 @@
-# 0009 — Per-tenant feature flags
+# 0009: Per-tenant feature flags
 
 - **Status:** Accepted
 - **Date:** 2026-10-25

@@ -1,4 +1,4 @@
-# 0001 — Record architecture decisions
+# 0001: Record architecture decisions
 
 - **Status:** Accepted
 - **Date:** 2026-10-24

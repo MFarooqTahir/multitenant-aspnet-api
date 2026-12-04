@@ -1,4 +1,4 @@
-# 0008 — Registration is a tenant-admin action, not anonymous self-service
+# 0008: Registration is a tenant-admin action, not anonymous self-service
 
 - **Status:** Accepted
 - **Date:** 2026-10-25
@@ -27,8 +27,8 @@ Require the `manage_tenant` policy (Owner or Admin) on `POST /auth/register`:
 - The service takes the tenant row lock and re-reads the caller's live role before creating the
   account, so a concurrent demotion cannot authorize a stale Admin request.
 - Anonymous joining is removed rather than made opt-in. Public sign-up, when a product needs
-  it, should be a signed invite or an email-domain allow-list — something that proves the
-  tenant consented — not a flag that turns the old hole back on.
+  it, should be a signed invite or an email-domain allow-list. Either one proves the
+  tenant consented. A flag that turns the old hole back on does not.
 
 ## Consequences
 
