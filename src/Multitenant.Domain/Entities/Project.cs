@@ -2,7 +2,7 @@ namespace Multitenant.Domain.Entities;
 
 public sealed class Project : ITenantOwned, IHasTimestamps
 {
-    public Guid Id { get; set; } = Guid.NewGuid();
+    public Guid Id { get; set; } = Guid.CreateVersion7();
 
     public Guid TenantId { get; set; }
 

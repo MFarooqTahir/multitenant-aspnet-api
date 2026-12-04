@@ -40,7 +40,7 @@ public sealed class Tenant
             throw new DomainException("Tenant name must be between 2 and 120 characters.");
         }
 
-        return new Tenant(Guid.NewGuid(), normalizedSlug, normalizedName, createdAtUtc);
+        return new Tenant(Guid.CreateVersion7(), normalizedSlug, normalizedName, createdAtUtc);
     }
 
     public void Deactivate() => IsActive = false;

@@ -64,7 +64,7 @@ public sealed partial class UserProvisioningService(
 
         var user = new AppUser
         {
-            Id = Guid.NewGuid(),
+            Id = Guid.CreateVersion7(),
             TenantId = tenantId,
             UserName = UserNames.For(tenantSlug, email),
             Email = email.Trim(),

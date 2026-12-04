@@ -233,7 +233,7 @@ public sealed partial class DatabaseInitializer(
 
         var user = new AppUser
         {
-            Id = Guid.NewGuid(),
+            Id = Guid.CreateVersion7(),
             TenantId = tenant.Id,
             UserName = $"{tenant.Slug}:{email.Trim().ToLowerInvariant()}",
             Email = email.Trim(),

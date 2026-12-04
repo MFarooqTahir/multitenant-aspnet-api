@@ -31,11 +31,11 @@ public sealed class RefreshTokenManager(
         var now = timeProvider.GetUtcNow();
         var entity = new RefreshToken
         {
-            Id = id ?? Guid.NewGuid(),
+            Id = id ?? Guid.CreateVersion7(),
             UserId = user.Id,
             TenantId = user.TenantId,
             TokenHash = Hash(raw),
-            FamilyId = familyId ?? Guid.NewGuid(),
+            FamilyId = familyId ?? Guid.CreateVersion7(),
             CreatedAtUtc = now,
             ExpiresAtUtc = now.AddDays(_auth.RefreshTokenDays),
             CreatedByIp = ipAddress,

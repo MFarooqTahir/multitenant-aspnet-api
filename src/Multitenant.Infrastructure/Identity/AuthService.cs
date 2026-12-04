@@ -236,7 +236,7 @@ public sealed class AuthService(
 
         tenantContext.SetTenant(user.TenantId, state.Slug);
         var role = state.Role ?? TenantRoles.Member;
-        var replacementId = Guid.NewGuid();
+        var replacementId = Guid.CreateVersion7();
 
         await using var transaction = await dbContext.Database.BeginTransactionAsync(cancellationToken);
 
