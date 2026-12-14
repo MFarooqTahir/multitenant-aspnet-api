@@ -625,6 +625,10 @@ the image is cached, the suite takes about a minute.
   `mcr.microsoft.com/dotnet/aspnet:11.0.1` image and serves plain HTTP on port 8080. Terminate
   TLS at your ingress and configure `ForwardedHeaders` so the app sees the original scheme and
   client IP. Without an HTTPS port, the built-in redirection middleware doesn't redirect.
+- The pinned Ubuntu 26.04 runtime needs a glibc update for
+  [CVE-2026-136270](https://ubuntu.com/security/CVE-2026-136270). The Dockerfile upgrades
+  only the three installed glibc packages and checks the minimum patched version. When
+  updating the base digest, remove this step once the base includes the fix and CI passes.
 - `compose.yaml` binds both PostgreSQL and the API to `127.0.0.1` and keeps data in the
   `postgres-data` volume. The demo overlay seeds accounts with known passwords, so the loopback
   binding is what keeps it safe. The default database password is for development only.
