@@ -19,9 +19,9 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
 
     <!-- Keep the coupled data-stack packages on one version. -->
-    <DataStackVersion>11.0.0</DataStackVersion>
+    <DataStackVersion>11.0.1</DataStackVersion>
     <NpgsqlVersion>11.0.0</NpgsqlVersion>
-    <OpenApiVersion>11.0.0</OpenApiVersion>
+    <OpenApiVersion>11.0.1</OpenApiVersion>
   </PropertyGroup>
 
   <ItemGroup>
@@ -30,27 +30,28 @@
     <PackageVersion Include="coverlet.collector" Version="10.1.1" />
     <PackageVersion Include="FluentValidation" Version="12.2.0" />
     <PackageVersion Include="FluentValidation.DependencyInjectionExtensions" Version="12.2.0" />
-    <PackageVersion Include="MailKit" Version="5.0.0" />
-    <PackageVersion Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="11.0.0" />
+    <PackageVersion Include="MailKit" Version="5.1.0" />
+    <PackageVersion Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="11.0.1" />
     <PackageVersion Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="$(DataStackVersion)" />
-    <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="11.0.1" />
     <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="$(OpenApiVersion)" />
     <!-- Roslyn 5.9.0's released packages depend on a build-numbered analyzer
          prerelease; pin the matching stable analyzer explicitly. -->
     <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="5.12.0" />
+    <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="$(DataStackVersion)" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="$(DataStackVersion)" />
     <PackageVersion Include="Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore" Version="$(DataStackVersion)" />
     <PackageVersion Include="Microsoft.Extensions.Identity.Stores" Version="$(DataStackVersion)" />
-    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
     <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="$(NpgsqlVersion)" />
-    <PackageVersion Include="Scalar.AspNetCore" Version="3.4.2" />
+    <PackageVersion Include="Scalar.AspNetCore" Version="3.5.0" />
     <PackageVersion Include="Serilog.AspNetCore" Version="11.0.1" />
     <PackageVersion Include="Serilog.Formatting.Compact" Version="3.1.0" />
     <PackageVersion Include="Serilog.Sinks.ApplicationInsights" Version="5.0.1" />
     <PackageVersion Include="System.IdentityModel.Tokens.Jwt" Version="8.25.0" />
     <PackageVersion Include="Testcontainers.PostgreSql" Version="4.17.0" />
     <PackageVersion Include="xunit" Version="2.9.3" />
-    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
   </ItemGroup>
 </Project>

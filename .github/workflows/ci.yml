@@ -28,9 +28,9 @@ jobs:
       - name: Set up .NET
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
         with:
-          # .NET 11 GA. global.json pins the same 11.0.100 floor with
+          # .NET 11. global.json pins the same 11.0.101 floor with
           # rollForward latestPatch, so patch SDKs still build the same code.
-          dotnet-version: "11.0.100"
+          dotnet-version: "11.0.101"
           cache: true
           cache-dependency-path: |
             **/*.csproj

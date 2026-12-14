@@ -20,47 +20,52 @@ tested.
 
 ---
 
-## Demo: the isolation proof, in one request
+## Demo: two tenants, one project
 
-![Cross-tenant isolation: the globex owner receives a 404 for an acme project](docs/images/isolation-demo.png)
+![Globex receives a 404 for an Acme project](docs/images/isolation-demo.png)
 
-*Authenticated as the `globex` owner and requesting a project that belongs to `acme`: the API
-returns `404` and never confirms that the resource exists in another tenant.*
+| Request for the same project ID | Expected result |
+| --- | --- |
+| Acme owner reads the project | 200 OK |
+| Globex owner tries GET, PUT and DELETE | 404 Not Found for each request |
+| Acme owner reads it again | 200 OK with the original response body |
 
-Start the demo stack with the one-command overlay (see [One-command demo](#one-command-demo)),
-then create a project as the owner of `acme` and ask for that same id as the owner of
-`globex`:
+Start the [Compose demo](#one-command-demo) in another terminal. Run this in PowerShell 7
+with the default Compose port (8080). For the local HTTP launch profile, use port 5270.
 
-```bash
-# 1. Create a project as the acme owner. Note the id in the response.
-curl -s http://localhost:5270/api/v1/projects \
-  -H "Authorization: Bearer <acme-access-token>" \
-  -H "Content-Type: application/json" \
-  -d '{"name":"Acme Rocket","status":"Active"}'
-# 201 Created
-# {"id":"8f3cff21-...","name":"Acme Rocket","status":"Active", ...}
-
-# 2. Ask for the same project as the globex owner.
-curl -s http://localhost:5270/api/v1/projects/8f3cff21-... \
-  -H "Authorization: Bearer <globex-access-token>"
-```
-
-```json
-{
-  "type": "https://datatracker.ietf.org/doc/html/rfc9110#section-15.5.5",
-  "title": "Not Found",
-  "status": 404,
-  "detail": "Project not found.",
-  "instance": "/api/v1/projects/8f3cff21-...",
-  "code": "not_found",
-  "traceId": "00-35376aacd73ad8078b53a4d832ad1e0d-28dc0d7b8f93279d-00",
-  "correlationId": "0HNPIOTPBJO33:00000004"
+```powershell
+$ErrorActionPreference = 'Stop'
+$base = 'http://localhost:8080/api/v1'
+function Get-DemoOwnerHeaders($slug) {
+    $body = @{ tenantSlug = $slug; email = "owner@$slug.test"; password = 'Demo123!Passw0rd' }
+    $login = Invoke-RestMethod "$base/auth/login" -Method Post -ContentType application/json -Body ($body | ConvertTo-Json)
+    @{ Authorization = "Bearer $($login.accessToken)" }
 }
+
+$acme = Get-DemoOwnerHeaders acme
+$globex = Get-DemoOwnerHeaders globex
+$new = Invoke-RestMethod "$base/projects" -Headers $acme -Method Post -ContentType application/json -Body '{"name":"Acme Rocket","status":"Active"}' -StatusCodeVariable created
+$url = "$base/projects/$($new.id)"
+$before = Invoke-WebRequest $url -Headers $acme
+"POST $created / $url / acme GET $($before.StatusCode)"
+foreach ($method in 'GET','PUT','DELETE') {
+    $options = @{}
+    if ($method -eq 'PUT') {
+        $options = @{ ContentType = 'application/json'; Body = '{"name":"Changed","status":"Archived"}' }
+    }
+    $response = Invoke-WebRequest $url -Method $method -Headers $globex -SkipHttpErrorCheck @options
+    "globex $method $($response.StatusCode)"
+    if ($response.StatusCode -ne 404) { throw "Unexpected $method result" }
+}
+$after = Invoke-WebRequest $url -Headers $acme
+if ($before.Content -cne $after.Content) { throw 'Project changed' }
+"acme GET $($after.StatusCode) / unchanged"
 ```
 
-`acme` gets `200` for that id and `globex` gets `404`. It is never `403`, because a `403` would
-confirm the project exists in another tenant. EF Core query filters, a write interceptor and
-composite foreign keys enforce this, and `TenantIsolationTests` checks it:
+The API returns `404` so the caller cannot distinguish a missing project from one owned by
+another tenant. EF Core query filters scope the lookup. A write interceptor checks ownership
+and composite foreign keys enforce tenant boundaries for related records.
+Run the project and task isolation tests with
 
 ```bash
 dotnet test tests/Multitenant.IntegrationTests --filter "FullyQualifiedName~TenantIsolation"
@@ -70,7 +75,7 @@ dotnet test tests/Multitenant.IntegrationTests --filter "FullyQualifiedName~Tena
 
 ## Contents
 
-1. [Demo](#demo-the-isolation-proof-in-one-request)
+1. [Demo](#demo-two-tenants-one-project)
 2. [What this project demonstrates](#what-this-project-demonstrates)
 3. [Quick start](#quick-start)
 4. [Security model](#security-model)
@@ -117,7 +122,7 @@ isn't obvious has an ADR.
 
 ### Prerequisites
 
-- [.NET SDK 11.0.100](global.json) (`rollForward: latestPatch`)
+- [.NET SDK 11.0.101](global.json) (`rollForward: latestPatch`)
 - Docker Desktop (or any PostgreSQL 18 you own)
 - Optional EF CLI: repository-local and pinned (`dotnet tool restore`)
 
@@ -617,7 +622,7 @@ the image is cached, the suite takes about a minute.
 ### Docker
 
 - The multi-stage `Dockerfile` runs as the non-root `$APP_UID` user on a digest-pinned
-  `mcr.microsoft.com/dotnet/aspnet:11.0.0` image and serves plain HTTP on port 8080. Terminate
+  `mcr.microsoft.com/dotnet/aspnet:11.0.1` image and serves plain HTTP on port 8080. Terminate
   TLS at your ingress and configure `ForwardedHeaders` so the app sees the original scheme and
   client IP. Without an HTTPS port, the built-in redirection middleware doesn't redirect.
 - `compose.yaml` binds both PostgreSQL and the API to `127.0.0.1` and keeps data in the
@@ -717,7 +722,7 @@ dependent projects. To update packages, bump `Directory.Packages.props`, run
 | [0016](docs/adr/0016-optimistic-concurrency.md) | Optimistic concurrency for projects and tasks via PostgreSQL `xmin` |
 | [0017](docs/adr/0017-openapi-3-and-postgresql-18.md) | OpenAPI 3.2 and PostgreSQL 18 migration |
 
-### Toolchain: .NET 11 GA, stable packages only
+### Toolchain: .NET 11 servicing release, stable packages only
 
 The application, the ASP.NET Core packages, the data stack, the OpenAPI generator and the API
 documentation UI all use stable releases that support .NET 11. Nothing is a preview, RC or
@@ -727,14 +732,14 @@ incompatible.
 
 | Dependency | Version | Why |
 | --- | --- | --- |
-| SDK / TFM | `11.0.100` / `net11.0` | .NET 11 GA |
-| ASP.NET Core packages (`JwtBearer`, `Mvc.Testing`) | `11.0.0` | .NET 11 GA |
-| EF Core + Identity/health-check integrations | `11.0.0` | Stable Npgsql 11 provider is available |
+| SDK / TFM | `11.0.101` / `net11.0` | .NET 11 servicing release |
+| ASP.NET Core packages (`JwtBearer`, `Mvc.Testing`) | `11.0.1` | .NET 11 servicing release |
+| EF Core + Identity/health-check integrations | `11.0.1` | Stable Npgsql 11 provider is available |
 | `Npgsql.EntityFrameworkCore.PostgreSQL` | `11.0.0` | Supports PostgreSQL 18 |
-| `Microsoft.AspNetCore.OpenApi` | `11.0.0` | Built-in OpenAPI 3.2 generator |
+| `Microsoft.AspNetCore.OpenApi` | `11.0.1` | Built-in OpenAPI 3.2 generator |
 | `Asp.Versioning.Mvc` / `.ApiExplorer` | `10.2.1` / `10.2.1` | Stable URL-segment versioning and route substitution |
-| `Scalar.AspNetCore` | `3.4.2` | Stable .NET 10+ API reference UI |
-| `MailKit` | `5.0.0` | Stable request-based SMTP API |
+| `Scalar.AspNetCore` | `3.5.0` | Stable .NET 10+ API reference UI |
+| `MailKit` | `5.1.0` | Stable request-based SMTP API |
 
 Other dependencies stay on their current stable majors (`Serilog.AspNetCore` 11.0.1,
 `Testcontainers` 4.17.0). [ADR 0014](docs/adr/0014-dotnet-11-data-stack.md) records the
