@@ -763,7 +763,7 @@ Today the design runs on one node with one database. At ten times the load I wou
 - **Email and other side effects** would go through an outbox and a background worker.
 - **Refresh-token cleanup** would move from the in-process daily timer to an external scheduler
   or a PostgreSQL advisory lock, once duplicate passes across replicas become wasteful.
-- **Observability** would move to OpenTelemetry traces and metrics, with SLOs on top.
+- **Observability** would add service-level objectives and sampling to the optional OpenTelemetry export.
 
 ---
 
@@ -873,3 +873,9 @@ at the code.
 ## Licence
 
 [MIT](LICENSE)
+
+## Optional local OpenTelemetry
+
+The tenant-api service emits HTTP duration by status class and PostgreSQL command duration. Existing Serilog request events carry trace context. Keep AllowedHosts restricted to the hostname used by the client.
+
+Set OTEL_EXPORTER_OTLP_ENDPOINT to http://127.0.0.1:14317 and OTEL_EXPORTER_OTLP_PROTOCOL to grpc in the application process to use the [local observability lab](https://github.com/MFarooqTahir/azure-terraform-dotnet). Leave the endpoint unset for standalone operation. Only send synthetic traffic to the local collector. The SDK exports traces and metrics. Driver statements, parameters and exception messages are omitted. The lab checks the HTTP response with the collector offline.

@@ -24,6 +24,7 @@ using Serilog;
 using Serilog.Events;
 
 var builder = WebApplication.CreateBuilder(args);
+using var telemetry = Multitenant.Api.ServiceTelemetry.Start("tenant-api");
 
 // This API accepts only small JSON documents. A global Kestrel cap protects every
 // endpoint before model binding, while credential endpoints tighten it to 16 KiB.
@@ -96,6 +97,26 @@ if (allowedCorsOrigins.Length > 0)
 }
 
 var app = builder.Build();
+if (telemetry != null)
+{
+    app.Use(async (context, next) =>
+    {
+        using var span = Multitenant.Api.ServiceTelemetry.Source.StartActivity("HTTP request", System.Diagnostics.ActivityKind.Server);
+        try
+        {
+            await next(context);
+            span?.SetTag("http.response.status_code", context.Response.StatusCode);
+            if (context.Response.StatusCode >= 500)
+                span?.SetStatus(System.Diagnostics.ActivityStatusCode.Error);
+        }
+        catch
+        {
+            span?.SetTag("http.response.status_code", 500);
+            span?.SetStatus(System.Diagnostics.ActivityStatusCode.Error);
+            throw;
+        }
+    });
+}
 
 // Fail fast if a non-development deployment leaves the wildcard host filter in place.
 // Auth:PublicBaseUrl gets the same treatment through its options validator.
